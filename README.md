@@ -2,12 +2,23 @@
 
 ## Installation
 
-To use `to-tickets-draft`, copy `skills/to-tickets-draft` to your client's skill directory and install `to-tickets` separately. The [verified upstream revision](https://github.com/mattpocock/skills/tree/d1478fcb140db0b93c0c8df17bcfd311844749d0/skills/engineering/to-tickets) is compatible; other versions work when their context gathering and slice preparation can be used separately. Restart the client or refresh its skill list, then invoke `$to-tickets-draft` with an agreed specification. The draft stays in chat.
+Install the complete bundle from one chosen commit. Keep all skill directories together as siblings in a client skill directory; the calling skills read dependencies from these siblings, even when a skill with the same name is installed elsewhere. Do not mix directories from different revisions.
 
-To use `backlog-refinement`, copy `skills/backlog-refinement` to your client's skill directory (for Codex, for example, `~/.agents/skills/`) and restart the client or refresh its skill list. Invoke `$backlog-refinement` to recommend a feature or explicitly request backlog updates. It has no skill dependencies.
+For example, for a project-scoped Codex installation, choose a commit and use an empty `.agents/skills` directory in the project where the skills will be used. From the project root:
 
-Install `grill-with-docs` and `domain-modeling` together from the same revision of this collection, and `grilling` from Matt Pocock's upstream commit `9169c92c5e536f285f006f878095963b4afc675e`. Use a skill manager that records source revisions if your client provides one. Select one installation location per skill and remove or replace any older installation of the same name; upstream `domain-modeling` uses sequential ADR names and is not compatible with this workflow.
+```sh
+git clone https://github.com/krasilnikovV/skills.git /tmp/my-skills-checkout
+git -C /tmp/my-skills-checkout checkout --detach <chosen-commit>
+mkdir -p .agents/skills
+cp -R /tmp/my-skills-checkout/skills/. .agents/skills/
+```
 
-For a manual installation, check out a chosen revision of this repository and the upstream commit above. Copy the complete directories `skills/grill-with-docs` and `skills/domain-modeling` from this checkout, and `skills/productivity/grilling` from the upstream checkout, to your client's skill directory. For Codex this can be `~/.agents/skills/` (or a project-scoped `.agents/skills/`). Restart the client or refresh its skill list. Keep the checkout or record its revision so the matching dependency can be recovered later. Follow your client's own instructions for its skill directory and refresh behavior.
+Replace `<chosen-commit>` with the chosen commit ID. Use a fresh checkout path and an empty destination so existing installations are not overwritten or mixed with the bundle. Other Agent Skills clients can use their own skill directory, provided the complete directories remain siblings. Restart the client or refresh its skill list. Record the chosen commit or keep the checkout for later recovery.
 
-Invoke `$grill-with-docs` in Codex to start the interview. Other Agent Skills clients can invoke it using their own syntax. The user chooses when to run `to-spec` afterward.
+To restore a missing or unreadable dependency, reinstall the **whole** bundle from that same commit into a clean destination using the steps above. If you select a newer commit, replace the whole bundle together. Dependency resolution during a skill invocation needs no network or revision check.
+
+Invoke `$grill-with-docs` to conduct an interview using the bundled `grilling` and adapted `domain-modeling`; the user chooses when to run `to-spec` afterward. Invoke `$to-tickets-draft` with an agreed specification to use the bundled `to-tickets` rules and return a draft in chat. Invoke `$backlog-refinement` to recommend a feature or explicitly request backlog updates; it has no skill dependencies.
+
+## Maintaining upstream skills
+
+Each copied or adapted external skill has an `UPSTREAM.md` linking directly to the source directory at the commit underlying the current version. When considering an update, compare that directory with the candidate revision, including resources, metadata and supplied license files. Check the candidate on the affected working scenarios, including the interview and UTC ADR naming for `grill-with-docs`, and read-only ticket drafting for `to-tickets-draft`. Review the changes before adopting them; update the full skill and its `UPSTREAM.md` link together when changing its base commit. If a candidate is reviewed but not adopted, keep the existing link. Check the full dependency closure whenever dependencies change.

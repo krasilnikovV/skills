@@ -15,9 +15,9 @@ If the agreed specification is absent or ambiguous, or a required document is in
 
 ## Apply the dependency
 
-Locate and read the complete installed `to-tickets` instructions using the client's skill catalog or installation locations. Apply its context gathering, relevant codebase exploration, vertical slicing and blocking-edge rules, including referenced resources needed for those steps. Execute those steps directly; do not invoke its full workflow. This skill's inputs, output format, read-only boundary, and independently verifiable ticket requirement govern where they differ. Do not execute dependency steps for user approval or publishing, or require tracker setup for drafting.
+Read `../to-tickets/SKILL.md` relative to the directory containing this `SKILL.md`; resolve its resource paths relative to the dependency's directory. Apply its context gathering, relevant codebase exploration, vertical slicing and blocking-edge rules, including referenced resources needed for those steps. Execute those steps directly; do not invoke its full workflow. This skill's inputs, output format, read-only boundary, and independently verifiable ticket requirement govern where they differ. Do not execute dependency steps for user approval or publishing, or require tracker setup for drafting.
 
-Another installed version is compatible if its context gathering and slice/dependency preparation can be performed separately within these boundaries. If `to-tickets` is missing, unreadable, or incompatible, stop and explain the reason, with the [verified revision](https://github.com/mattpocock/skills/tree/d1478fcb140db0b93c0c8df17bcfd311844749d0/skills/engineering/to-tickets). Leave installation or replacement to the user.
+The sibling directory is part of this installed bundle. Do not use the client's skill catalog or another installation, fetch dependencies, or compare revisions at runtime. If `to-tickets` or a required resource is missing or unreadable, name it, stop before applying it, and direct the user to restore the complete bundle from the same chosen commit using https://github.com/krasilnikovV/skills#installation. After restoration, the user can invoke this skill again.
 
 ## Draft and revise
 
