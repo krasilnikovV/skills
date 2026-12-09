@@ -6,7 +6,9 @@ disable-model-invocation: true
 
 # Backlog refinement
 
-Use the source specified by the user; otherwise follow project rules, then use `docs/backlog.md`. For a tracker, use the order of the specified list or view. If the source, membership, or order is unclear, ask the user before recommending; section names alone do not define the scope.
+Use the source specified by the user. Otherwise, follow the project’s backlog instructions, reading any configuration file they reference for the source. If the project has no backlog instructions, use `docs/backlog.md` relative to the project root.
+
+For a tracker, use the order of the specified list or view. If the source, membership, or order is unclear, ask the user before recommending. Use section names to narrow the scope only when the user or project instructions specify them.
 
 If the source is inaccessible, say what could not be read and, as needed, ask for access or the ordered list. When using a supplied list, identify material statuses and dependencies that could not be checked.
 
