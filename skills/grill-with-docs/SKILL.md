@@ -4,7 +4,11 @@ description: A relentless interview to sharpen a plan or design, which also crea
 disable-model-invocation: true
 ---
 
-Before starting the interview, load and follow both `grilling` and `domain-modeling` using the client's skill mechanism, or read their complete `SKILL.md` files and referenced resources directly. Then run the grilling interview with domain modeling throughout. Respect the project's document locations. The user decides whether and when to invoke `to-spec`.
+Treat the requested feature or change as the subject of a design interview. Inspect the project as needed and limit edits during the interview to glossary and ADR updates called for by `domain-modeling`. Respect the project's document locations.
+
+Before starting the interview, load and follow both `grilling` and `domain-modeling` using the client's skill mechanism, or read their complete `SKILL.md` files and referenced resources directly. Run the grilling interview with domain modeling throughout and wait for the user's answers after each round.
+
+When the user confirms shared understanding, summarize the agreed decisions and stop. Approval of a design decision only settles that decision. Proceed to specification (`to-spec`) or implementation only if the user explicitly requests that step.
 
 ## Dependencies
 
