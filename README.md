@@ -1,5 +1,7 @@
 # Skills
 
+A collection of skills for my own work with AI agents.
+
 ## Installation
 
 Install the complete bundle from one chosen commit. Keep all skill directories together as siblings in a client skill directory; the calling skills read dependencies from these siblings, even when a skill with the same name is installed elsewhere. Do not mix directories from different revisions.
