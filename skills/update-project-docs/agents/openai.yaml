@@ -1,0 +1,5 @@
+interface:
+  display_name: "Update Project Docs"
+  short_description: "Propose and apply selected documentation edits"
+policy:
+  allow_implicit_invocation: false

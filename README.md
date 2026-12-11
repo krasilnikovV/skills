@@ -21,6 +21,8 @@ To restore a missing or unreadable dependency, reinstall the **whole** bundle fr
 
 Invoke `$grill-with-docs` to conduct an interview using the bundled `grilling` and adapted `domain-modeling`; the user chooses when to run `to-spec` afterward. Invoke `$backlog-refinement` to recommend a feature or explicitly request backlog updates; it has no skill dependencies.
 
+Invoke `$update-project-docs` in the conversation where you made decisions to propose updates to lasting project documents. Then tell it which proposals to apply.
+
 ## Maintaining upstream skills
 
 Each copied or adapted external skill has an `UPSTREAM.md` linking directly to the source directory at the commit underlying the current version. When considering an update, compare that directory with the candidate revision, including resources, metadata and supplied license files. Check the candidate on the affected working scenarios, including the interview and UTC ADR naming for `grill-with-docs`. Review the changes before adopting them; update the full skill and its `UPSTREAM.md` link together when changing its base commit. If a candidate is reviewed but not adopted, keep the existing link. Check the full dependency closure whenever dependencies change.
