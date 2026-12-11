@@ -1,0 +1,5 @@
+interface:
+  display_name: "Save Deferred Work"
+  short_description: "Record agreed deferred work in a backlog"
+policy:
+  allow_implicit_invocation: false

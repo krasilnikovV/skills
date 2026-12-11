@@ -19,9 +19,11 @@ Replace `<chosen-commit>` with the chosen commit ID. Use a fresh checkout path a
 
 To restore a missing or unreadable dependency, reinstall the **whole** bundle from that same commit into a clean destination using the steps above. If you select a newer commit, replace the whole bundle together. Dependency resolution during a skill invocation needs no network or revision check.
 
-Invoke `$grill-with-docs` to conduct an interview using the bundled `grilling` and adapted `domain-modeling`; the user chooses when to run `to-spec` afterward. Invoke `$backlog-refinement` to recommend a feature or explicitly request backlog updates; it has no skill dependencies.
+Invoke `$grill-with-docs` to conduct an interview using the bundled `grilling` and adapted `domain-modeling`; the user chooses when to run `to-spec` afterward.
 
 Invoke `$update-project-docs` in the conversation where you made decisions to propose updates to lasting project documents. Then tell it which proposals to apply.
+
+Invoke `$refine-backlog` and describe what you want done. For example, “Save the work we agreed to defer and suggest what to take next” records the deferred work and recommends one item from the updated backlog. You can also ask for a review of part of the backlog or request specific edits. The skill loads the relevant instructions from the bundled `save-deferred-work`, `recommend-backlog-item`, and `review-backlog` directories.
 
 ## Maintaining upstream skills
 

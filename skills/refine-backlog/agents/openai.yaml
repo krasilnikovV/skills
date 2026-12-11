@@ -1,0 +1,5 @@
+interface:
+  display_name: "Refine Backlog"
+  short_description: "Save, recommend, or review backlog items"
+policy:
+  allow_implicit_invocation: false

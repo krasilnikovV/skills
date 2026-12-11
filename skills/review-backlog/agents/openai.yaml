@@ -1,0 +1,5 @@
+interface:
+  display_name: "Review Backlog"
+  short_description: "Review backlog entries and apply requested edits"
+policy:
+  allow_implicit_invocation: false

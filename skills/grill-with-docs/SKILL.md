@@ -9,7 +9,7 @@ Before the first round, load the dependencies below. Choose the interview path b
 ## Existing feature
 
 1. Establish current behavior using the relevant code, tests, and documentation. If sources disagree, show the documented or expected behavior and the observed behavior, citing the evidence. Ask the owner only for choices the evidence cannot settle.
-2. Settle scope before detailing independent capabilities. Propose the nearest independently useful outcome, explain its value, and name the capabilities that can wait. After the owner chooses, limit the interview to that scope and retain a name and purpose for each deferred capability. Keep a single useful outcome whole even when implementation will take several steps.
+2. Settle scope before detailing independent capabilities. Propose the nearest independently useful outcome, explain its value, and name the capabilities that can wait. After the owner chooses, limit the interview to that scope and retain a name and purpose for each deferred capability in the conversation. Keep a single useful outcome whole even when implementation will take several steps.
 3. Agree on the goal, observable rules, and constraints that affect behavior. Work through a typical case and an edge case with concrete inputs and expected results. Leave implementation choices to later technical discussion.
 
 ## New project
@@ -30,7 +30,7 @@ After the owner confirms the overall understanding, end with a self-contained su
 - **Existing feature.** Summarize the goal, agreed scope, deferred capabilities with names and purposes, observable rules, and checkable examples with expected results. Give `to-spec` enough context to use in the same conversation.
 - **New project.** Summarize the user's problem, the decision on whether to proceed, and open questions. After the first-release interview, also include release scope, observable rules, examples with expected results, and deferred capabilities with names and purposes.
 
-Limit interview edits to glossary and ADR records. End the interview and wait for an explicit request to run `to-spec`, `update-project-docs`, `backlog-refinement`, or any later step.
+Limit interview edits to glossary and ADR records. Treat overall confirmation as permission only to close the interview. After the closing reply, wait for a separate, explicit request from the owner before starting any next step. Use the agreed summary if the owner makes that request in the same conversation.
 
 ## Dependencies
 

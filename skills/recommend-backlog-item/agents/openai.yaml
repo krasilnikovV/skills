@@ -1,0 +1,5 @@
+interface:
+  display_name: "Recommend Backlog Item"
+  short_description: "Check readiness and recommend one backlog item"
+policy:
+  allow_implicit_invocation: false
