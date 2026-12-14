@@ -21,6 +21,8 @@ To restore a missing or unreadable dependency, reinstall the **whole** bundle fr
 
 Invoke `$grill-with-docs` to conduct an interview using the bundled `grilling` and adapted `domain-modeling`; the user chooses when to run `to-spec` afterward.
 
+Invoke `$design` to choose a technical approach for an agreed feature, a new project, a refactor, or a migration. You can also use it to scope and run a feasibility check. Approve the design in chat, then tell the agent whether to save it at the proposed path.
+
 Invoke `$update-project-docs` in the conversation where you made decisions to propose updates to lasting project documents. Then tell it which proposals to apply.
 
 Invoke `$refine-backlog` and describe what you want done. For example, “Save the work we agreed to defer and suggest what to take next” records the deferred work and recommends one item from the updated backlog. You can also ask for a review of part of the backlog or request specific edits. The skill loads the relevant instructions from the bundled `save-deferred-work`, `recommend-backlog-item`, and `review-backlog` directories.

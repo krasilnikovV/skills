@@ -1,0 +1,5 @@
+interface:
+  display_name: "Design"
+  short_description: "Choose and approve a technical design"
+policy:
+  allow_implicit_invocation: false
