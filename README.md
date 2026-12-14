@@ -23,7 +23,9 @@ Invoke `$grill-with-docs` to conduct an interview using the bundled `grilling` a
 
 Invoke `$design` to choose a technical approach for an agreed feature, a new project, a refactor, or a migration. You can also use it to scope and run a feasibility check. Approve the design in chat, then tell the agent whether to save it at the proposed path.
 
-Invoke `$implement-slice export-csv` to carry out the feature's approved plan, or specify a step or an agreed change to limit the assignment. Add “use TDD” to work test-first with the bundled `tdd` skill. The agent runs focused checks where possible, marks each plan step after its agreed checks pass, and runs the project's regression suite before handing back the work.
+Invoke `$create-plan export-csv` to write a `plan.md` for the agreed scope and approach. The agent saves the plan for your approval. To revise it after work starts, invoke `$create-plan` with the plan path and what changed.
+
+Invoke `$implement-slice export-csv` to carry out the feature's approved plan, or specify a step or an agreed change to limit the assignment. You can approve the written plan and assign work in one request, for example `$implement-slice I approve the current export-csv plan. Implement step 1.` Add “use TDD” to work test-first with the bundled `tdd` skill. The agent runs focused checks where possible, marks each plan step after its agreed checks pass, and runs the project's regression suite before handing back the work.
 
 Invoke `$update-project-docs` in the conversation where you made decisions to propose updates to lasting project documents. Then tell it which proposals to apply.
 
