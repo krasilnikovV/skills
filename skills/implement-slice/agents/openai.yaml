@@ -1,0 +1,5 @@
+interface:
+  display_name: "Implement Slice"
+  short_description: "Implement and verify an assigned change"
+policy:
+  allow_implicit_invocation: false
