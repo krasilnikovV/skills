@@ -56,11 +56,17 @@ evidence. Run the full suite only if needed for a specific finding.
 
 ## Report and save
 
-Write a Markdown report with the reviewed scope and findings ordered by
-severity. For each finding give its type, severity, observed issue or risk
-condition, consequence, and a way to verify it. Cite a file and line or document
-section when available. For a mismatch cite the implementation and requirement.
-Say explicitly when there are no findings and describe what you covered.
+For the new Markdown report, look in the project instructions and their linked
+documents for an explicit review report template. Use it when specified,
+otherwise read and follow [REVIEW-FORMAT.md](REVIEW-FORMAT.md).
+In either format, report the reviewed scope. Give every finding its type,
+severity, observation or risk condition, consequence, verification method, and
+available source. For a mismatch cite the implementation and requirement.
+Record check commands, versions, and actual outcomes. Attribute applicable
+checks reported by the implementer. State explicitly when there are no
+findings or no test runs.
+Treat a coverage gap as a specific relevant behavior for which evidence is
+missing. Put the fact that no tests ran in the checks section.
 
 - **Type.** Use **defect** for an established violation, **risk** for a
   concrete condition that could cause a violation with uncertainty remaining,
@@ -70,16 +76,13 @@ Say explicitly when there are no findings and describe what you covered.
   Use **important** for a material violation or regression with a concrete
   consequence. Use **low** for a limited consequence or optional improvement.
 
-Record your check commands, versions, and observed outcomes, applicable checks
-reported by the implementer, and gaps in coverage. State when you made no
-test runs.
-
 Resolve the report directory using the project's rules for `spec.md` and
 `design.md` and the feature that matches the change. If the location is clear,
 save the report as a new `YYYYMMDDTHHMMSSZ-review.md` file using UTC
 (`date -u +%Y%m%dT%H%M%SZ`). Use exclusive creation and choose a fresh
 timestamp if a report already exists. If you include the report path, put it
-in the Markdown before saving. Read back the file and use its exact contents
-as the entire final chat response.
+in the Markdown before saving. Save the Markdown ending at its last visible
+character so it matches the chat text, which drops trailing whitespace. Read
+back the file and use its exact contents as the entire final chat response.
 If the directory is ambiguous, show the full report first, then ask for the
 directory before writing. When the owner supplies it, save the same report.

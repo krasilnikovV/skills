@@ -4,6 +4,8 @@ ADRs live in `docs/adr/` unless the project specifies another location. New ADRs
 
 Create the `docs/adr/` directory lazily: only when the first ADR is needed.
 
+For a new ADR, look in the project instructions and their linked documents for an explicit ADR template. Use it when specified, otherwise use the template below. Apply the naming rules to every new ADR, including those using a project template. Apply requested edits to an existing ADR in its current structure.
+
 ## Template
 
 ```md
@@ -16,7 +18,7 @@ That's it. An ADR can be a single paragraph. The value is in recording *that* a 
 
 ## Optional sections
 
-Only include these when they add genuine value. Most ADRs won't need them.
+Keep the opening paragraph focused on the context, decision, and reason for choosing it. Put material details about rejected options and downstream effects in the sections below. Include each section independently when its material details are available, in this order when both are present.
 
 - **Considered Options**: only when the rejected alternatives are worth remembering
 - **Consequences**: only when non-obvious downstream effects need to be called out

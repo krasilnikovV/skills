@@ -16,12 +16,14 @@ On explicit invocation, write one `plan.md` for the agreed scope and hand it bac
 
 ## Write the steps
 
+- For a new file, look in the project instructions and their linked documents for an explicit implementation plan template. Use it when specified, otherwise read and follow [PLAN-FORMAT.md](PLAN-FORMAT.md). For an existing plan, make the requested revision in its current structure.
 - State the agreed goal, scope, and approach. Link the relevant documents and summarize decisions made in conversation so an executor can recover them in a new session.
 - Give each step a numbered checkbox with a short title, an observable result, any prerequisites that actually block it, and a way to verify it with an expected outcome. Identify files and interfaces where they help the executor start independently. Use a single step when sufficient.
 - Check that the steps cover the agreed requirements and work together in order. Tie the checks to concrete outcomes from the agreed scenarios, including boundaries that can change the result.
 
 ## Carry forward progress on revision
 
+- Reset the status of the revised plan to awaiting approval, even for a targeted edit. Use the existing status field when present.
 - Match old and revised steps by their intended result. Keep step identifiers where possible and update dependency references. Keep a step checked while its prior verification still establishes the revised result.
 - Reopen a step if it needs further verification. Keep the factual record of checks already run and their outcomes, including evidence from steps that were split or removed. Identify which revised checks are still due.
 

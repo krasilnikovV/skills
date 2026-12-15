@@ -17,4 +17,6 @@ For example, adding a period selector to re-fetch statements through the same AP
 
 For new entries, follow the owner's placement instructions and project rules. When exactly one list fits and placement is unspecified, append to that list and preserve the order of existing items. If several destinations fit and the choice affects priority or visibility, ask where to write.
 
+When the owner confirms creation of a local Markdown backlog file, look in the project instructions and linked documents for an explicit local backlog template. Use it when specified, otherwise read and follow [BACKLOG-FORMAT.md](BACKLOG-FORMAT.md). Preserve the structure and placement rules of existing sources. For tracker writes use the selected tracker's fields and formatting.
+
 Compare later items with entries already saved during the request. Report each entry created, updated, or found with its tracker URL or a Markdown link to the heading or line. If a decision is needed, identify the pending items so the owner can resume from that point.

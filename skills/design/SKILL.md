@@ -29,7 +29,7 @@ For design decisions, establish the relevant facts from code, tests, and project
 
 Check related ADRs before the owner chooses. If you think a decision qualifies for an ADR, explain to the owner what would have to change to reverse it after implementation, what rationale the code would leave unclear, and which viable alternative remains under the same requirements. All three are required. Judge the cost of switching between the viable options under the agreed contract. Capture decisions dictated by that contract in the design itself. Write a qualifying ADR in the round where the owner explicitly chooses. The explicit choice is sufficient permission to record it.
 
-Follow the project's ADR location and format. If the project has no convention, create `docs/adr/YYYYMMDDTHHMMSSZ-<decision-slug>.md` using the current UTC time and a short kebab-case slug. If that path exists, keep the existing file and choose a fresh timestamp. Give the decision a short title, explain the context and rationale, and capture the alternatives and consequences that matter.
+For ADR recording, read and follow [ADR-FORMAT.md](../domain-modeling/ADR-FORMAT.md) from the installed sibling skill. If the resource is missing or unreadable, name it and pause ADR recording. Point the owner to the [bundle restoration instructions](https://github.com/krasilnikovV/skills#installation).
 
 ## Approve the design, then offer to save it
 
@@ -38,6 +38,8 @@ Once every choice that affects the design is settled, show the complete approach
 After overall approval, offer to save the design and show the exact path. For a feature, use the specification's directory and the project's design filename if one is prescribed, otherwise `design.md`. In other cases use the document map or the tracker's specification placement rules. If there is no spec and those rules leave the location unclear, ask whether the owner wants a document and where it belongs.
 
 Before saving a design, check the sequence in the conversation. The owner must have approved a complete design shown in chat, seen the proposed destination after that approval, and then explicitly authorized writing there in a separate turn. If asked to save earlier, resume at the first unmet step. If the owner declines, retain the approved summary in chat.
+
+For a new design file, look in the project instructions and their linked documents for an explicit design template. Use it when specified, otherwise read and follow [DESIGN-FORMAT.md](DESIGN-FORMAT.md). Apply requested edits to an existing design in its current structure.
 
 If a choice changes long-term system boundaries, data flow or storage, external dependencies, or system constraints, name the lasting architecture document in the summary and propose what it should capture. Describe approved work awaiting implementation as planned. Leave changes to lasting documents to a separate `update-project-docs` invocation.
 

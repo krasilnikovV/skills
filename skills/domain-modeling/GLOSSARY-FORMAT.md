@@ -24,6 +24,7 @@ _Avoid_: Client, buyer, account
 
 ## Rules
 
+- Put the context description before the term section. Begin each entry with the agreed term, followed by its definition. Include an `_Avoid_` line when there are agreed synonyms to avoid.
 - **Be opinionated.** When multiple words exist for the same concept, pick the best one and list the others under `_Avoid_`.
 - **Keep definitions tight.** One or two sentences max. Define what it IS, not what it does.
 - **Bold other glossary terms inside a definition.** When a definition mentions another term, write it as `**Order**`, and let the sentence around it say how the two relate.

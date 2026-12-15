@@ -21,7 +21,7 @@ Before the first round, load the dependencies below. Choose the interview path b
 
 Use the `grilling` rounds and wait for the owner's answers after each round. The chosen scope bounds the design tree. Agreement on an individual decision settles that question. If a decision still affects behavior in scope, ask the owner to resolve it or change the scope. Treat a general confirmation received at this point as agreement on the settled decisions and ask again about the remaining choices. Ask for overall confirmation once all decisions needed by the current stage are settled. Carry open questions outside the agreed scope into the summary.
 
-Use `domain-modeling` throughout. Record each agreed term as it settles. When a decision meets the ADR criteria, check existing ADRs and discuss the alternatives with the owner. Once the owner explicitly chooses, record the decision and its rationale without asking for separate approval to write it. Follow the project's document locations and existing formats, with the bundled formats as defaults.
+Use `domain-modeling` throughout. Record each agreed term as it settles using its glossary instructions. When a decision meets the ADR criteria, check existing ADRs and discuss the alternatives with the owner. Once the owner explicitly chooses, record the decision and its rationale using the bundled ADR recording instructions. The choice authorizes writing the ADR.
 
 ## Close the interview
 
