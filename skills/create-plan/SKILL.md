@@ -29,6 +29,6 @@ On explicit invocation, write one `plan.md` for the agreed scope and hand it bac
 
 ## Hand back the written plan
 
-The invocation authorizes writing the plan. Mark the new or revised version as awaiting approval, using the project's status convention if it has one. Show the path, summarize the plan or the changed steps, identify any steps that need checking again, and ask the owner to approve the written version.
+The invocation authorizes writing the plan. Mark the new or revised version as awaiting approval, using the project's status convention if it has one. After saving, read back `plan.md`. In your final chat response, show its path and reproduce the entire saved file verbatim as Markdown, including the status, links, checkboxes, and any recorded verification. Keep the path and any handoff notes outside the copied plan.
 
-Show how to approve that version and assign the whole plan or a named or numbered step in one explicit `$implement-slice` request. Leave implementation, ticket creation, backlog updates, and requirements interviews to separate requests.
+End the turn after presenting the plan. The owner starts implementation manually in a new session and can approve this version and assign the whole plan or a named or numbered step in one explicit `$implement-slice` request there. Keep implementation, ticket creation, backlog updates, and requirements interviews outside the planning handoff.
