@@ -1,0 +1,5 @@
+interface:
+  display_name: "Verify Change"
+  short_description: "Review uncommitted changes or one commit"
+policy:
+  allow_implicit_invocation: false
