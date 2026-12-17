@@ -1,38 +1,68 @@
 # Skills
 
-A collection of skills for my own work with AI agents.
+A collection of AI agent skills for turning feature ideas into agreed plans, implementing and reviewing changes, and keeping project docs and backlogs current.
 
 ## Installation
 
-Install the complete bundle from one chosen commit. Keep all skill directories together as siblings in a client skill directory; the calling skills read dependencies from these siblings, even when a skill with the same name is installed elsewhere. Do not mix directories from different revisions.
+You need Codex, Git, and a shell such as Bash or Zsh. Run the commands from the root of the project where you want to use the skills. Start with an empty `.agents/skills` directory or let the commands create it.
 
-For example, for a project-scoped Codex installation, choose a commit and use an empty `.agents/skills` directory in the project where the skills will be used. From the project root:
+The example uses `HEAD`, the default branch tip of the fresh clone. To install a specific revision, replace `HEAD` in the block with that commit ID.
 
 ```sh
-git clone https://github.com/krasilnikovV/skills.git /tmp/my-skills-checkout
-git -C /tmp/my-skills-checkout checkout --detach <chosen-commit>
-mkdir -p .agents/skills
-cp -R /tmp/my-skills-checkout/skills/. .agents/skills/
+(
+  set -e
+  skills_revision=HEAD
+  mkdir -p .agents/skills
+  skills_existing=$(ls -A .agents/skills)
+  if [ -n "$skills_existing" ]; then
+    printf '%s\n' 'Use an empty .agents/skills directory.' >&2
+    exit 1
+  fi
+
+  skills_checkout=$(mktemp -d "${TMPDIR:-/tmp}/agent-skills.XXXXXX")
+  git clone https://github.com/krasilnikovV/skills.git "$skills_checkout"
+  git -C "$skills_checkout" checkout --detach "$skills_revision"
+  cp -R "$skills_checkout/skills/." .agents/skills/
+  git -C "$skills_checkout" rev-parse HEAD
+)
 ```
 
-Replace `<chosen-commit>` with the chosen commit ID. Use a fresh checkout path and an empty destination so existing installations are not overwritten or mixed with the bundle. Other Agent Skills clients can use their own skill directory, provided the complete directories remain siblings. Restart the client or refresh its skill list. Record the chosen commit or keep the checkout for later recovery.
+Save the commit ID printed on the last line. Each skill looks for its bundled dependencies in neighboring directories. For another Agent Skills client, use its skill directory and keep the full bundle together. Codex is the primary client for this collection. [Codex skill discovery](https://learn.chatgpt.com/docs/build-skills#where-codex-loads-local-skills)
 
-To restore a missing or unreadable dependency, reinstall the **whole** bundle from that same commit into a clean destination using the steps above. If you select a newer commit, replace the whole bundle together. Dependency resolution during a skill invocation needs no network or revision check.
+### Repair or update the installation
 
-Invoke `$grill-with-docs` to conduct an interview using the bundled `grilling` and adapted `domain-modeling`; the user chooses when to run `to-spec` afterward.
+If a bundled dependency or resource is missing or unreadable, move the current installation aside and repeat the steps above with the saved commit ID. To update, pick a newer commit and install the full bundle into a clean destination. Skills resolve their bundled dependencies from the installed files.
 
-Invoke `$design` to choose a technical approach for an agreed feature, a new project, a refactor, or a migration. You can also use it to scope and run a feasibility check. Approve the design in chat, then tell the agent whether to save it at the proposed path.
+## Quick start
 
-Invoke `$create-plan export-csv` to write a `plan.md` for the agreed scope and approach. The agent saves the plan for your approval. To revise it after work starts, invoke `$create-plan` with the plan path and what changed.
+Open Codex in the project where you installed the bundle. If the skill is missing from the picker, restart Codex. Send this prompt in a project where you want to add CSV export.
 
-Invoke `$implement-slice export-csv` to carry out the feature's approved plan, or specify a step or an agreed change to limit the assignment. You can approve the written plan and assign work in one request, for example `$implement-slice I approve the current export-csv plan. Implement step 1.` Add “use TDD” to work test-first with the bundled `tdd` skill. The agent runs focused checks where possible, marks each plan step after its agreed checks pass, and runs the project's regression suite before handing back the work.
+```text
+$grill-with-docs I want to add CSV export. Help me agree on what the first version should do.
+```
 
-Invoke `$verify-change` to review staged, unstaged, and new files in the main Git repository. Add a commit, for example `$verify-change abc1234`, to review that commit. The reviewer returns a Markdown report and saves a copy alongside the feature's specification and design.
+The agent checks the relevant code and docs and asks questions to agree on scope, behavior, and examples you can verify.
 
-Invoke `$update-project-docs` in the conversation where you made decisions to propose updates to lasting project documents. Then tell it which proposals to apply.
+## Choose a skill
 
-Invoke `$refine-backlog` and describe what you want done. For example, “Save the work we agreed to defer and suggest what to take next” records the deferred work and recommends one item from the updated backlog. You can also ask for a review of part of the backlog or request specific edits. The skill loads the relevant instructions from the bundled `save-deferred-work`, `recommend-backlog-item`, and `review-backlog` directories.
+| I want to… | Skill | What to expect |
+| --- | --- | --- |
+| Clarify a feature or a project's first release | [`$grill-with-docs`](skills/grill-with-docs/SKILL.md) | An interview that records agreed terms and architecture decisions as they come up. |
+| Choose a technical approach or check feasibility | [`$design`](skills/design/SKILL.md) | A design to approve in chat, with a separate decision about saving it. |
+| Plan an agreed change | [`$create-plan`](skills/create-plan/SKILL.md) | A new or revised `plan.md` with expected results and checks for each step, ready for approval. |
+| Implement an approved plan or an agreed change | [`$implement-slice`](skills/implement-slice/SKILL.md) | The assigned work, with verification results. You can assign one step and ask for test-driven development. |
+| Review working changes or a commit | [`$verify-change`](skills/verify-change/SKILL.md) | An independent review report. When the destination is clear, the agent also saves the report beside the spec or design. |
+| Update project docs from decisions made in chat | [`$update-project-docs`](skills/update-project-docs/SKILL.md) | Proposed edits that the agent applies once you explicitly select them. |
+| Save deferred work or decide what to tackle next | [`$refine-backlog`](skills/refine-backlog/SKILL.md) | A backlog update, a recommendation, or a review, depending on what you ask for. |
+
+The bundle also includes skills for [stress-testing ideas](skills/grilling/SKILL.md), [recording domain terms and decisions](skills/domain-modeling/SKILL.md), and [test-driven development](skills/tdd/SKILL.md). The backlog skill uses [save-deferred-work](skills/save-deferred-work/SKILL.md), [recommend-backlog-item](skills/recommend-backlog-item/SKILL.md), and [review-backlog](skills/review-backlog/SKILL.md).
 
 ## Maintaining upstream skills
 
-Each copied or adapted external skill has an `UPSTREAM.md` linking directly to the source directory at the commit underlying the current version. When considering an update, compare that directory with the candidate revision, including resources, metadata and supplied license files. Check the candidate on the affected working scenarios, including the interview and UTC ADR naming for `grill-with-docs`. Review the changes before adopting them; update the full skill and its `UPSTREAM.md` link together when changing its base commit. If a candidate is reviewed but not adopted, keep the existing link. Check the full dependency closure whenever dependencies change.
+Each copied or adapted skill has an `UPSTREAM.md` that links to its source directory at the commit this bundle uses. Compare the full directories before adopting an update, including resources, metadata, and license files. Check the affected workflows and any new dependencies. For `grill-with-docs`, check the interview and UTC naming for architecture decision records. When adopting a new base commit, update the skill files and the `UPSTREAM.md` link together.
+
+## License
+
+This project is released under the [MIT License](LICENSE).
+
+The copied and adapted skills carry their own MIT license files. [`domain-modeling`](skills/domain-modeling/LICENSE) · [`grill-with-docs`](skills/grill-with-docs/LICENSE) · [`grilling`](skills/grilling/LICENSE) · [`tdd`](skills/tdd/LICENSE)
