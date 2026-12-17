@@ -2,60 +2,90 @@
 
 A collection of AI agent skills for turning feature ideas into agreed plans, implementing and reviewing changes, and keeping project docs and backlogs current.
 
+## Available skills
+
+### Requirements and design
+
+| Skill | When to use it |
+| --- | --- |
+| [`grill-with-docs`](skills/grill-with-docs/README.md) | Agree on feature or first-release scope and behavior through an interview. |
+| [`grilling`](skills/grilling/README.md) | Stress-test an idea or plan in rounds of questions. |
+| [`domain-modeling`](skills/domain-modeling/README.md) | Agree on project terms and record the rationale for architecture decisions. |
+| [`design`](skills/design/README.md) | Compare technical approaches or check feasibility before choosing a design. |
+
+### Planning, implementation, and review
+
+| Skill | When to use it |
+| --- | --- |
+| [`create-plan`](skills/create-plan/README.md) | Write or revise a plan with observable results and checks for each step. |
+| [`implement-slice`](skills/implement-slice/README.md) | Implement and verify the whole plan, one step, or a specific agreed change. |
+| [`tdd`](skills/tdd/README.md) | Observe an expected test failure, then verify the fix through the same interface. |
+| [`verify-change`](skills/verify-change/README.md) | Get an independent review of uncommitted changes or one commit. |
+
+### Project docs and backlog
+
+| Skill | When to use it |
+| --- | --- |
+| [`update-project-docs`](skills/update-project-docs/README.md) | Propose lasting documentation updates and apply the edits you select. |
+| [`refine-backlog`](skills/refine-backlog/README.md) | Save deferred work, choose what to discuss next, or review the backlog. |
+
+`refine-backlog` uses [`save-deferred-work`](skills/save-deferred-work/README.md),
+[`recommend-backlog-item`](skills/recommend-backlog-item/README.md), and
+[`review-backlog`](skills/review-backlog/README.md) for those tasks.
+
 ## Installation
 
-You need Codex, Git, and a shell such as Bash or Zsh. Run the commands from the root of the project where you want to use the skills. Start with an empty `.agents/skills` directory or let the commands create it.
+You need an Agent Skills client, Git, and a shell such as Bash or Zsh. Run
+the commands from your project root and set `skills_destination` to an
+empty skill directory that your client reads. The example uses
+`.agents/skills`. Let the commands create the directory if needed.
 
-The example uses `HEAD`, the default branch tip of the fresh clone. To install a specific revision, replace `HEAD` in the block with that commit ID.
+The example uses `HEAD`, the default branch tip of the fresh clone. To
+install a specific revision, set `skills_revision` to that commit ID.
 
 ```sh
 (
   set -e
   skills_revision=HEAD
-  mkdir -p .agents/skills
-  skills_existing=$(ls -A .agents/skills)
+  skills_destination=.agents/skills
+  mkdir -p "$skills_destination"
+  skills_existing=$(ls -A "$skills_destination")
   if [ -n "$skills_existing" ]; then
-    printf '%s\n' 'Use an empty .agents/skills directory.' >&2
+    printf 'Use an empty skill directory at %s.\n' "$skills_destination" >&2
     exit 1
   fi
 
   skills_checkout=$(mktemp -d "${TMPDIR:-/tmp}/agent-skills.XXXXXX")
   git clone https://github.com/krasilnikovV/skills.git "$skills_checkout"
   git -C "$skills_checkout" checkout --detach "$skills_revision"
-  cp -R "$skills_checkout/skills/." .agents/skills/
+  cp -R "$skills_checkout/skills/." "$skills_destination/"
   git -C "$skills_checkout" rev-parse HEAD
 )
 ```
 
-Save the commit ID printed on the last line. Each skill looks for its bundled dependencies in neighboring directories. For another Agent Skills client, use its skill directory and keep the full bundle together. Codex is the primary client for this collection. [Codex skill discovery](https://learn.chatgpt.com/docs/build-skills#where-codex-loads-local-skills)
+Save the commit ID printed on the last line. Keep the full bundle together
+because skills look for their dependencies in neighboring directories.
+Installation and usage are checked primarily in Codex.
+[Agent Skills format](https://agentskills.io/specification)
 
 ### Repair or update the installation
 
 If a bundled dependency or resource is missing or unreadable, move the current installation aside and repeat the steps above with the saved commit ID. To update, pick a newer commit and install the full bundle into a clean destination. Skills resolve their bundled dependencies from the installed files.
 
-## Quick start
+## Usage and examples
 
-Open Codex in the project where you installed the bundle. If the skill is missing from the picker, restart Codex. Send this prompt in a project where you want to add CSV export.
+Open your agent client in the project where you installed the bundle.
+If the skill is missing, refresh the skill list or restart the client.
+Select the skill using your client's controls where needed, then describe
+the task in a chat message.
 
 ```text
-$grill-with-docs I want to add CSV export. Help me agree on what the first version should do.
+Use the grill-with-docs skill to work out the first version of CSV export.
+Help me agree on which orders it should include and what an empty export
+should look like.
 ```
 
 The agent checks the relevant code and docs and asks questions to agree on scope, behavior, and examples you can verify.
-
-## Choose a skill
-
-| I want to… | Skill | What to expect |
-| --- | --- | --- |
-| Clarify a feature or a project's first release | [`$grill-with-docs`](skills/grill-with-docs/SKILL.md) | An interview that records agreed terms and architecture decisions as they come up. |
-| Choose a technical approach or check feasibility | [`$design`](skills/design/SKILL.md) | A design to approve in chat, with a separate decision about saving it. |
-| Plan an agreed change | [`$create-plan`](skills/create-plan/SKILL.md) | A new or revised `plan.md` with expected results and checks for each step, ready for approval. |
-| Implement an approved plan or an agreed change | [`$implement-slice`](skills/implement-slice/SKILL.md) | The assigned work, with verification results. You can assign one step and ask for test-driven development. |
-| Review working changes or a commit | [`$verify-change`](skills/verify-change/SKILL.md) | An independent review report. When the destination is clear, the agent also saves the report beside the spec or design. |
-| Update project docs from decisions made in chat | [`$update-project-docs`](skills/update-project-docs/SKILL.md) | Proposed edits that the agent applies once you explicitly select them. |
-| Save deferred work or decide what to tackle next | [`$refine-backlog`](skills/refine-backlog/SKILL.md) | A backlog update, a recommendation, or a review, depending on what you ask for. |
-
-The bundle also includes skills for [stress-testing ideas](skills/grilling/SKILL.md), [recording domain terms and decisions](skills/domain-modeling/SKILL.md), and [test-driven development](skills/tdd/SKILL.md). The backlog skill uses [save-deferred-work](skills/save-deferred-work/SKILL.md), [recommend-backlog-item](skills/recommend-backlog-item/SKILL.md), and [review-backlog](skills/review-backlog/SKILL.md).
 
 ## Maintaining upstream skills
 
